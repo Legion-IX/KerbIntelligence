@@ -1,0 +1,78 @@
+
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    IDE / Windows build. Compiles against the KSP install's own Managed assemblies.
+    Build:
+      dotnet build Kerbintelligence.csproj -c Release -p:KSPDir="E:\KerbalSpaceProgram\English"
+
+    Add -p:DeployToKSP=true to deploy the DLLs and toolbar icon directly to KSP.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <KSPDir Condition="'$(KSPDir)' == ''">E:\KerbalSpaceProgram\English</KSPDir>
+    <KSPManaged>$(KSPDir)/KSP_x64_Data/Managed</KSPManaged>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <FrameworkPathOverride>$(KSPManaged)</FrameworkPathOverride>
+    <NoStdLib>true</NoStdLib>
+    <NoCompilerStandardLib>true</NoCompilerStandardLib>
+    <AddAdditionalExplicitAssemblyReferences>false</AddAdditionalExplicitAssemblyReferences>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>out/GameData/Kerbintelligence/Plugins/</OutputPath>
+    <AssemblyName>Kerbintelligence</AssemblyName>
+    <DebugType>portable</DebugType>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="src/Kerbintelligence.Core/Kerbintelligence.Core.csproj" Private="true" />
+    <Compile Include="src/Kerbintelligence/**/*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="$(KSPManaged)/mscorlib.dll" Private="false" />
+    <Reference Include="$(KSPManaged)/System.dll" Private="false" />
+    <Reference Include="$(KSPManaged)/System.Core.dll" Private="false" />
+    <Reference Include="$(KSPManaged)/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="$(KSPManaged)/Assembly-CSharp-firstpass.dll" Private="false" />
+    <Reference Include="$(KSPManaged)/UnityEngine.dll" Private="false" />
+    <Reference Include="$(KSPManaged)/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(KSPManaged)/UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="$(KSPManaged)/UnityEngine.InputLegacyModule.dll" Private="false" />
+    <Reference Include="$(KSPManaged)/UnityEngine.UnityWebRequestModule.dll" Private="false" />
+    <Reference Include="$(KSPManaged)/UnityEngine.TextRenderingModule.dll" Private="false" />
+    <Reference Include="$(KSPManaged)/UnityEngine.ImageConversionModule.dll" Private="false" />
+    <Reference Include="$(KSPManaged)/UnityEngine.AnimationModule.dll" Private="false" />
+    <Reference Include="$(KSPManaged)/UnityEngine.PhysicsModule.dll" Private="false" />
+    <Reference Include="$(KSPManaged)/UnityEngine.UI.dll" Private="false" />
+    <Reference Include="$(KSPManaged)/KSPAssets.dll" Private="false" />
+  </ItemGroup>
+
+  <!-- Copy the custom toolbar icon into the release GameData folder. -->
+  <Target Name="CopyToolbarIcon" AfterTargets="Build">
+    <MakeDir Directories="$(MSBuildProjectDirectory)/out/GameData/Kerbintelligence/Textures" />
+    <Copy
+      SourceFiles="$(MSBuildProjectDirectory)/src/Kerbintelligence/assets/toolbar.png"
+      DestinationFiles="$(MSBuildProjectDirectory)/out/GameData/Kerbintelligence/Textures/toolbar.png" />
+  </Target>
+
+  <!-- Deploy compiled plugins and toolbar icon directly into KSP. -->
+  <Target Name="DeployToKSP" AfterTargets="CopyToolbarIcon" Condition="'$(DeployToKSP)' == 'true'">
+    <ItemGroup>
+      <KIOut Include="$(OutputPath)Kerbintelligence*.dll;$(OutputPath)Kerbintelligence*.pdb" />
+    </ItemGroup>
+
+    <Copy
+      SourceFiles="@(KIOut)"
+      DestinationFolder="$(KSPDir)/GameData/Kerbintelligence/Plugins" />
+
+    <Copy
+      SourceFiles="$(MSBuildProjectDirectory)/out/GameData/Kerbintelligence/Textures/toolbar.png"
+      DestinationFiles="$(KSPDir)/GameData/Kerbintelligence/Textures/toolbar.png" />
+  </Target>
+</Project>

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs the KSP-independent core outside the game. The shipped DLL is compiled separately against KSP's mscorlib (build/). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>Kerbintelligence.Core.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/Kerbintelligence.Core/**/*.cs" Exclude="../../src/Kerbintelligence.Core/AssemblyInfo.cs" />
+  </ItemGroup>
+</Project>

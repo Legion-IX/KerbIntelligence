@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <KSPDir Condition="'$(KSPDir)' == ''">E:\KerbalSpaceProgram\English</KSPDir>
+    <KSPManaged>$(KSPDir)/KSP_x64_Data/Managed</KSPManaged>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <FrameworkPathOverride>$(KSPManaged)</FrameworkPathOverride>
+    <NoStdLib>true</NoStdLib>
+    <NoCompilerStandardLib>true</NoCompilerStandardLib>
+    <AddAdditionalExplicitAssemblyReferences>false</AddAdditionalExplicitAssemblyReferences>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>../../out/GameData/Kerbintelligence/Plugins/</OutputPath>
+    <DebugType>portable</DebugType>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(KSPManaged)/mscorlib.dll" Private="false" />
+    <Reference Include="$(KSPManaged)/System.dll" Private="false" />
+    <Reference Include="$(KSPManaged)/System.Core.dll" Private="false" />
+  </ItemGroup>
+</Project>
