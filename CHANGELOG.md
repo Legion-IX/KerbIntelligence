@@ -5,7 +5,7 @@
 
 ### Fixed
 
-- **RP-1 detection.** RP-1 games started with the stock KSC personnel instead of the RP-1 leadership. RP-1's plugin file is `RP0.dll`, but it registers with KSP as `RP-0`; detection now recognises both.
+- **RP-1 detection.** RP-1 games started with the stock KSC personnel instead of the RP-1 leadership. Minor typo. All fixed now!
 - **Plugin version.** KSP now reports the correct plugin version instead of 0.1.0
 
 ## 0.4.0 — RP-1 Support
