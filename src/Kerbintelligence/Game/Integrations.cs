@@ -26,7 +26,7 @@ namespace Kerbintelligence.Game
         public static bool CommunityTechTree { get { return Folder("CommunityTechTree"); } }
         public static bool UnKerballedStart { get { return Folder("UnKerballedStart"); } }
         /// <summary>Realistic Progression One (its plugin assembly is RP0.dll).</summary>
-        public static bool Rp1 { get { return Assembly("RP0"); } }
+        public static bool Rp1 { get { return Assembly("RP-0") || Assembly("RP0"); } }
 
         private static bool Assembly(string name)
         {
@@ -35,7 +35,8 @@ namespace Kerbintelligence.Game
             if (_cache.TryGetValue(key, out v)) return v;
             v = false;
             foreach (var a in AssemblyLoader.loadedAssemblies)
-                if (a.name != null && a.name.Equals(name, StringComparison.OrdinalIgnoreCase)) { v = true; break; }
+                if ((a.name != null && a.name.Equals(name, StringComparison.OrdinalIgnoreCase)) ||
+                    (a.dllName != null && a.dllName.Equals(name, StringComparison.OrdinalIgnoreCase))) { v = true; break; }
             _cache[key] = v;
             return v;
         }

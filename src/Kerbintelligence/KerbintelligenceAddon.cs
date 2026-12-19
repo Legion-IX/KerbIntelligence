@@ -32,7 +32,7 @@ namespace Kerbintelligence
     [KSPAddon(KSPAddon.Startup.MainMenu, true)]
     public sealed class KerbintelligenceAddon : MonoBehaviour
     {
-        public const string Version = "0.4.0";
+        public const string Version = "0.4.1";
 
         public static KerbintelligenceAddon Instance { get; private set; }
 
