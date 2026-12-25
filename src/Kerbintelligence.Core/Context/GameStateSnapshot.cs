@@ -10,6 +10,10 @@ namespace Kerbintelligence.Core.Context
     {
         public string GameMode = "";
         public string SaveTitle = "";
+        /// <summary>From Space Center Identity; blank when it is not installed or the agency has no name.</summary>
+        public string AgencyName = "";
+        public string AgencyFullName = "";
+        public string AgencyId = "";
         public double UT;
         public string Date = "";
         public string Scene = "";
@@ -37,6 +41,12 @@ namespace Kerbintelligence.Core.Context
         public Rp1Info Rp1;
 
         public List<string> Unavailable = new List<string>();
+
+        /// <summary>"ESA (European Space Agency)", or just the name when there is no separate full name. Blank when unnamed.</summary>
+        public string AgencyLabel
+        {
+            get { return AgencyName.Length == 0 || AgencyFullName.Length == 0 || AgencyFullName == AgencyName ? AgencyName : AgencyName + " (" + AgencyFullName + ")"; }
+        }
 
         public VesselInfo FindVessel(string id)
         {

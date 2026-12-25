@@ -1,6 +1,12 @@
 
 # Changelog
 
+## 0.5.0
+
+### Added
+
+- **Space Center Identity support.** When Space Center Identity is installed and you have named your agency, characters know its name and full name, use it in conversations and meetings, and pick up a rename straight away. The main window shows it too. Space Center Identity stays optional.
+
 ## 0.4.1
 
 ### Fixed

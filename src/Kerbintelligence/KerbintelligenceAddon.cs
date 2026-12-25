@@ -32,7 +32,7 @@ namespace Kerbintelligence
     [KSPAddon(KSPAddon.Startup.MainMenu, true)]
     public sealed class KerbintelligenceAddon : MonoBehaviour
     {
-        public const string Version = "0.4.1";
+        public const string Version = "0.5.0";
 
         public static KerbintelligenceAddon Instance { get; private set; }
 
@@ -47,6 +47,7 @@ namespace Kerbintelligence
         private Texture2D _icon;
         private readonly UnityLogSink _sink = new UnityLogSink();
         private readonly CommsScheduler _comms = new CommsScheduler();
+        private EventVoid _identityChanged;
         private float _nextCommsCheck;
         private readonly System.Diagnostics.Stopwatch _real = System.Diagnostics.Stopwatch.StartNew();
 
@@ -78,10 +79,13 @@ namespace Kerbintelligence
             GameEvents.onGameSceneLoadRequested.Add(OnSceneLoadRequested);
             GameEvents.onHideUI.Add(OnHideUI);
             GameEvents.onShowUI.Add(OnShowUI);
+            _identityChanged = GameEvents.FindEvent<EventVoid>(AgencyIdentityLink.ChangedEventName);   // null without Space Center Identity
+            if (_identityChanged != null) _identityChanged.Add(OnAgencyIdentityChanged);
 
             Log.Info("Core", "Kerbintelligence " + Version + " loaded. Kerbalism: " + ModPresence.Kerbalism + ", kOS: " + ModPresence.KOS +
                              ", MechJeb: " + ModPresence.MechJeb + ", SCANsat: " + ModPresence.SCANsat + ", Principia: " + ModPresence.Principia +
                              ", Kopernicus: " + ModPresence.Kopernicus + ", ClickThroughBlocker: " + ModPresence.ClickThroughBlocker +
+                             ", Space Center Identity: " + Collector.HasAgencyIdentity +
                              ", proactive comms: " + (SettingsStore.Options.CommsEnabled ? "on" : "off") +
                              ", agency mode: " + (AgencyProfile.IsRp1 ? "RP-1 (leaders from the Administration building)" : "stock staff"));
         }
@@ -95,6 +99,7 @@ namespace Kerbintelligence
             GameEvents.onGameSceneLoadRequested.Remove(OnSceneLoadRequested);
             GameEvents.onHideUI.Remove(OnHideUI);
             GameEvents.onShowUI.Remove(OnShowUI);
+            if (_identityChanged != null) _identityChanged.Remove(OnAgencyIdentityChanged);
             _recorder.Unsubscribe();
             _windows.ReleaseLocks();
             Llm.CancelAll();
@@ -197,6 +202,8 @@ namespace Kerbintelligence
         }
 
         // ------------------------------------------------------------------ scene / save lifecycle
+
+        private void OnAgencyIdentityChanged() { Collector.Invalidate(); }
 
         private void OnMemoryReplaced(AgencyMemory m)
         {

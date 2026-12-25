@@ -56,6 +56,13 @@ namespace Kerbintelligence.Core.Context
             }
         }
 
+        /// <summary>Tells a character what their agency is called. Blank when the player hasn't named it.</summary>
+        public static string AgencyIdentity(GameStateSnapshot s)
+        {
+            return s == null || s.AgencyName.Length == 0 ? "" :
+                "Your agency is called " + s.AgencyLabel + ". Use its name naturally, never another agency's. Older memories may use a previous name.\n";
+        }
+
         public static string StaffIdentity(StaffDefinition staff)
         {
             var sys = new StringBuilder();
@@ -102,7 +109,7 @@ namespace Kerbintelligence.Core.Context
         {
             opt = opt ?? new KiOptions();
             var sys = new StringBuilder();
-            sys.Append(StaffIdentity(staff));
+            sys.Append(StaffIdentity(staff)).Append(AgencyIdentity(snapshot));
             string handover = Rp1Roster.Handover(memory, staff);
             if (handover.Length > 0) sys.Append(handover).Append('\n');
             sys.Append("Colleagues: ");
@@ -119,7 +126,7 @@ namespace Kerbintelligence.Core.Context
         {
             opt = opt ?? new KiOptions();
             var sys = new StringBuilder();
-            sys.Append(AstronautIdentity(crew, state));
+            sys.Append(AstronautIdentity(crew, state)).Append(AgencyIdentity(snapshot));
             sys.Append("You are speaking with the Director of the space program, your boss.\n\n");
             sys.Append(StyleRules).Append(TruthRules).Append(LengthRule(opt.Length)).Append(ContextBuilder.Legend).Append("\n\n");
             AppendMemories(sys, state, memory);

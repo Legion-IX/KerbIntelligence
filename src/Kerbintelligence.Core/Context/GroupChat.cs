@@ -264,7 +264,7 @@ namespace Kerbintelligence.Core.Context
         {
             var o = _mgr.Options;
             var sys = new StringBuilder();
-            sys.Append("You voice several people in a meeting at " + PromptBuilder.Place + " with the Director. Write each person's reply in their own voice.\n\nPARTICIPANTS\n");
+            sys.Append("You voice several people in a meeting at " + PromptBuilder.Place + " with the Director. Write each person's reply in their own voice.\n" + PromptBuilder.AgencyIdentity(snap) + "\nPARTICIPANTS\n");
             foreach (var id in Group.Participants)
             {
                 var staff = StaffCatalog.Find(id);
@@ -353,7 +353,7 @@ namespace Kerbintelligence.Core.Context
             if (staff != null)
             {
                 st = _mgr.Memory.GetOrCreate(id, CharacterKind.Staff, staff.Name);
-                sys.Append(PromptBuilder.StaffIdentity(staff));
+                sys.Append(PromptBuilder.StaffIdentity(staff)).Append(PromptBuilder.AgencyIdentity(snap));
                 briefing = ContextBuilder.BuildForStaff(staff, directorText + " " + LastLines(4), snap, _mgr.Memory, o.ContextBudgetChars);
             }
             else
@@ -361,7 +361,7 @@ namespace Kerbintelligence.Core.Context
                 var crew = snap.FindCrew(id.Substring(7));
                 if (crew == null) return null;
                 st = _mgr.Memory.GetOrCreate(id, CharacterKind.Astronaut, crew.Name);
-                sys.Append(PromptBuilder.AstronautIdentity(crew, st));
+                sys.Append(PromptBuilder.AstronautIdentity(crew, st)).Append(PromptBuilder.AgencyIdentity(snap));
                 briefing = ContextBuilder.BuildForAstronaut(crew, directorText + " " + LastLines(4), snap, _mgr.Memory, o.ContextBudgetChars);
             }
             sys.Append("You are in a meeting with the Director and: ");

@@ -56,6 +56,11 @@ namespace Kerbintelligence.Game
 
         public void Invalidate() { _cache = null; }
 
+        private readonly AgencyIdentityLink _identity = AgencyIdentityLink.Connect(ModPresence.FindType(AgencyIdentityLink.TypeName));
+
+        /// <summary>True when Space Center Identity is installed and readable.</summary>
+        public bool HasAgencyIdentity { get { return _identity != null; } }
+
         public GameStateSnapshot Collect()
         {
             if (_cache != null && Time.realtimeSinceStartup - _cacheTime < CacheSeconds) return _cache;
@@ -68,6 +73,7 @@ namespace Kerbintelligence.Game
             }
             s.Scene = HighLogic.LoadedScene.ToString();
             Section(s, "agency status", () => CollectAgency(s, game));
+            if (_identity != null) Section(s, "agency name", () => _identity.Read(s));
             Section(s, "mod environment", () => CollectMods(s));
             Section(s, "KSC facility levels", () => CollectFacilities(s));
             Section(s, "technology tree", () => CollectTech(s, game));

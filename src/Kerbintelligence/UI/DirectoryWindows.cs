@@ -56,6 +56,7 @@ namespace Kerbintelligence.UI
             else
             {
                 var s = addon.Collector.Collect();
+                if (s.AgencyName.Length > 0) GUILayout.Label(s.AgencyLabel, Styles.Wrap);
                 GUILayout.Label(s.Date + " · " + s.GameMode, Styles.Wrap);
                 var parts = new List<string>();
                 if (s.Funds.HasValue) parts.Add("Funds " + ContextBuilder.F0(s.Funds.Value));

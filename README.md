@@ -9,7 +9,7 @@ Instead of treating the Kerbal Space Center as a collection of menus, KerbIntell
 
 Characters have their own identities, personalities, knowledge, and memories. They respond to the actual state of your career, remember previous conversations, and react to events as your space program develops.
 
-**Version:** 0.4.0  
+**Version:** 0.5.0  
 **Compatibility:** KSP 1.12.5  
 **Developer:** LEGION IX
 
@@ -88,7 +88,7 @@ Once available in the CKAN mod index:
 4. Launch KSP.
 
 **Required dependencies:** None.  
-**Optional integration:** ClickThroughBlocker.
+**Optional integration:** ClickThroughBlocker, Space Center Identity (characters use your agency's name).
 
 ## Getting Started
 
@@ -103,7 +103,7 @@ Your conversations and character memories are stored in your KSP save. Provider 
 
 ## Development
 
-KerbIntelligence is in active development. Version 0.4.0 focuses on persistent characters, contextual conversations, agency interactions, and career integration.
+KerbIntelligence is in active development. Version 0.5.0 focuses on persistent characters, contextual conversations, agency interactions, and career integration.
 
 For release history and changes, see [CHANGELOG.md](CHANGELOG.md).
 

@@ -845,5 +845,66 @@ namespace Kerbintelligence.Core.Tests
                 Assert.Equal("Valentin Glushko", mgr.NameOf("staff:rp1.leaderGlushko"));
             });
         }
+
+        // Same members as LegionIX.SpaceCenterIdentity.Agency
+        private static class FakeAgency
+        {
+            public static bool Configured = true;
+            public static string N = "ESA", F = "European Space Agency";
+            public static bool IsConfigured { get { return Configured; } }
+            public static string Id { get { return "d7784feb-b077-4a28-8d1f-799340f88e48"; } }
+            public static string Name { get { return N; } }
+            public static string FullName { get { return F; } }
+        }
+
+        private static class WrongAgency { public static string Name { get { return "X"; } } }
+
+        [Test] public static void AgencyIdentity_IsReadWhenNamed()
+        {
+            Assert.True(AgencyIdentityLink.Connect(null) == null);
+            Assert.True(AgencyIdentityLink.Connect(typeof(WrongAgency)) == null);
+            var link = AgencyIdentityLink.Connect(typeof(FakeAgency));
+            try
+            {
+                var s = Snapshot(); link.Read(s);
+                Assert.Equal("ESA (European Space Agency)", s.AgencyLabel);
+                Assert.Equal("d7784feb-b077-4a28-8d1f-799340f88e48", s.AgencyId);
+
+                FakeAgency.N = FakeAgency.F = "Asgard Space Agency";
+                s = Snapshot(); link.Read(s);
+                Assert.Equal("Asgard Space Agency", s.AgencyLabel);
+
+                FakeAgency.Configured = false;
+                s = Snapshot(); link.Read(s);
+                Assert.Equal("", s.AgencyLabel);
+                Assert.True(s.AgencyId.Length > 0);
+            }
+            finally { FakeAgency.Configured = true; FakeAgency.N = "ESA"; FakeAgency.F = "European Space Agency"; }
+        }
+
+        [Test] public static void AgencyIdentity_ReachesEveryKindOfConversation()
+        {
+            foreach (var named in new[] { true, false })
+            {
+                var t = new FakeTransport(); ManualClock c; var svc = Svc(t, out c);
+                var s = Snapshot();
+                if (named) AgencyIdentityLink.Connect(typeof(FakeAgency)).Read(s);
+                var mgr = new ConversationManager(svc, new Game { Snap = s }, new AgencyMemory());
+                var gene = StaffCatalog.Find("staff:gene");
+                var val = s.FindCrew("Valentina Kerman");
+                var state = mgr.Memory.GetOrCreate("staff:gene", CharacterKind.Staff, gene.Name);
+                var g = mgr.ForGroup(mgr.CreateGroup("Test", new[] { "staff:gene", "kerbal:Valentina Kerman" }));
+                var prompts = new List<string>
+                {
+                    PromptBuilder.BuildStaffRequest(gene, state, mgr.Memory, s, "Who do we work for?").SystemPrompt,
+                    PromptBuilder.BuildAstronautRequest(val, state, mgr.Memory, s, "Who do we work for?").SystemPrompt,
+                    g.BuildEconomicalRequest(s, new List<string> { "staff:gene" }, "Hello", false).SystemPrompt,
+                    g.BuildIndependentRequest(s, "staff:gene", "Hello", false).SystemPrompt,
+                    g.BuildIndependentRequest(s, "kerbal:Valentina Kerman", "Hello", false).SystemPrompt,
+                };
+                foreach (var p in prompts) Assert.Equal(named, p.Contains("Your agency is called ESA (European Space Agency)."));
+                Assert.Equal(named, ContextBuilder.BuildForStaff(gene, "status", s, mgr.Memory).Contains("name=ESA (European Space Agency)"));
+            }
+        }
     }
 }

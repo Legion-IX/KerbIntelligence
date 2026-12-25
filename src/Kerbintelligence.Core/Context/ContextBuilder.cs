@@ -160,6 +160,7 @@ namespace Kerbintelligence.Core.Context
         private static void AppendAgency(StringBuilder sb, GameStateSnapshot s)
         {
             sb.Append("#AGENCY (live, ").Append(s.Date).Append(")\n");
+            if (s.AgencyName.Length > 0) sb.Append("name=").Append(s.AgencyLabel).Append('\n');
             sb.Append("mode=").Append(s.GameMode)
               .Append(" funds=").Append(s.Funds.HasValue ? F0(s.Funds.Value) : "n/a")
               .Append(" science=").Append(s.Science.HasValue ? F1(s.Science.Value) : "n/a")
